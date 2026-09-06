@@ -29,11 +29,11 @@ native-openvino   = ["native", "rimeflow-onnx-base/native-openvino"]
 # default-on; mobile default-off (bundle size sensitive).
 model-embedded    = []
 
-# The operator pins the shared base to an immutable revision so every
-# downstream multi-target consumer resolves the same bridge/runtime contract.
-# Update this revision only together with a reviewed rimeflow-onnx-base change.
+# rimeflow-onnx-base is fetched from GitHub. For local co-development against
+# a checkout under `../rimeflow-onnx-base/`, add a workspace-root `[patch]`
+# section (rimecut's Cargo.toml has the reference pattern).
 [dependencies]
-rimeflow-onnx-base = { git = "https://github.com/caozisheng/rimeflow-onnx-base", rev = "30791ea331532b5b3f7d627cea37e3736765840c" }
+rimeflow-onnx-base = { git = "https://github.com/caozisheng/rimeflow-onnx-base", branch = "main" }
 wgpu     = { version = "29", default-features = false, features = ["wgsl"] }
 bytemuck = { version = "1", features = ["derive"] }
 
@@ -52,4 +52,4 @@ web-sys = { version = "0.3", features = [
 ] }
 
 [build-dependencies]
-rimeflow-onnx-base = { git = "https://github.com/caozisheng/rimeflow-onnx-base", rev = "30791ea331532b5b3f7d627cea37e3736765840c", features = ["build-helper"] }
+rimeflow-onnx-base = { git = "https://github.com/caozisheng/rimeflow-onnx-base", branch = "main", features = ["build-helper"] }
